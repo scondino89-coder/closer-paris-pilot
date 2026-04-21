@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+  <title>Closer — Paris Pilot</title>
+  <meta
+    name="description"
+    content="Closer Paris Pilot — D’abord la connexion, puis le visage."
+  />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --bg2: #0a0a0a;
+      --cardA: rgba(255, 255, 255, 0.055);
+      --cardB: rgba(255, 255, 255, 0.02);
+      --border: rgba(255, 255, 255, 0.1);
+
+      --text: #f2eee9;
+      --soft: #d0cbc5;
+      --muted: #9c9892;
+      --muted2: #7e7a75;
+
+      --radius: 28px;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page {
+      width: min(100%, 430px);
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 20px 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 10px;
+      color: #8f8b86;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 7px 12px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a6a29d;
+    }
+
+    .hero {
+      margin-top: 34px;
+    }
+
+    .hero-small {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: #8f8b86;
+    }
+
+    .hero-big {
+      margin-top: 8px;
+      font-size: 3.05rem;
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .hero-tail {
+      margin-top: 8px;
+      font-size: 0.98rem;
+      color: #d4d1cd;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-italic {
+      margin-top: 24px;
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 2rem;
+      color: #e0ddd9;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .card {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--cardA), var(--cardB));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .reveal-shell {
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .reveal-inner {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(180deg, #0b0b0b, #030303);
+      padding: 40px 24px 36px;
+      text-align: center;
+    }
+
+    .reveal-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: grayscale(1) blur(1px);
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+
+    .reveal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.76),
+        rgba(0, 0, 0, 0.34) 42%,
+        rgba(0, 0, 0, 0.88)
+      );
+      pointer-events: none;
+    }
+
+    .reveal-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eye-wrap {
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      margin-bottom: 22px;
+    }
+
+    .eye-svg {
+      width: 40px;
+      height: 40px;
+      stroke: #f2eee9;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .reveal-text {
+      max-width: 18rem;
+      font-size: 1rem;
+      line-height: 1.75rem;
+      color: #fff;
+    }
+
+    .divider {
+      margin-top: 30px;
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+    }
+
+    .step-card {
+      padding: 20px;
+    }
+
+    .step-kicker {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: #8f8b86;
+    }
+
+    .step-title {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .step-text {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.75rem;
+      color: #9f9a95;
+    }
+
+    .waitlist {
+      padding: 20px;
+    }
+
+    .waitlist .title {
+      margin-top: 12px;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: #fff;
+    }
+
+    .waitlist .subtitle {
+      margin-top: 12px;
+      max-width: 18rem;
+      font-size: 14px;
+      line-height: 1.75rem;
+      color: #d0cbc5;
+    }
+
+    .waitlist .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .form {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      width: 100%;
+      height: 48px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0 16px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field::placeholder {
+      color: #7f7b76;
+    }
+
+    .custom-select {
+      position: relative;
+    }
+
+    .select-button {
+      width: 100%;
+      height: 48px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0 16px;
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1) inset;
+    }
+
+    .select-button:active {
+      transform: scale(0.995);
+    }
+
+    .select-button.open {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .select-placeholder {
+      color: #7f7b76;
+    }
+
+    .chevron {
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid #8f8b86;
+      border-bottom: 1.5px solid #8f8b86;
+      transform: rotate(45deg);
+      transition: transform 0.18s ease;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+
+    .select-button.open .chevron {
+      transform: rotate(225deg) translate(-2px, -2px);
+    }
+
+    .select-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 30;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0d0d0d;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .select-menu.show {
+      display: block;
+    }
+
+    .select-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .select-option:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .select-option.active {
+      background: #fff;
+      color: #000;
+    }
+
+    .check {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .submit {
+      margin-top: 6px;
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #d8d8d8);
+      color: #000;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 16px 36px rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+
+    .submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .helper {
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #7f7b76;
+      margin-top: 2px;
+    }
+
+    .success {
+      display: none;
+      margin-top: 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 18px;
+    }
+
+    .success.show {
+      display: block;
+    }
+
+    .success-badge {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #fff;
+      color: #000;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .success h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .success p {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.75rem;
+      color: #9f9a95;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #d6b8b8;
+      text-align: center;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #7f7b76;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">CLOSER</div>
+      <div class="pill">Paris pilot</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-small">D’abord la</div>
+      <div class="hero-big">connexion</div>
+      <div class="hero-tail">puis le visage</div>
+
+      <div class="hero-italic">
+        <div>Fini le swipe.</div>
+        <div>Le système sélectionne avant vous.</div>
+      </div>
+
+      <div class="tags">
+        <div class="pill">Blind</div>
+        <div class="pill">Reveal</div>
+        <div class="pill">Sighted</div>
+      </div>
+    </section>
+
+    <section class="card reveal-shell">
+      <div class="reveal-inner">
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80"
+          alt="Portrait masqué"
+        />
+        <div class="reveal-overlay"></div>
+
+        <div class="reveal-content">
+          <div class="eye-wrap">
+            <svg viewBox="0 0 24 24" class="eye-svg" aria-hidden="true">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3.2"></circle>
+              <path d="M4 4L20 20"></path>
+            </svg>
+          </div>
+
+          <div class="reveal-text">Reveal uniquement avec consentement réciproque</div>
+          <div class="divider"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 01</div>
+      <div class="step-title">Créez votre profil</div>
+      <div class="step-text">
+        Vous racontez qui vous êtes, ce que vous cherchez, vos intérêts, votre style et le type de relation auquel vous êtes ouvert(e).
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 02</div>
+      <div class="step-title">Le système sélectionne les connexions</div>
+      <div class="step-text">
+        CLOSER analyse vos réponses et vous propose des personnes compatibles par intentions, valeurs, style de vie et manière de vivre un lien.
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 03</div>
+      <div class="step-title">La rencontre commence sans photo</div>
+      <div class="step-text">
+        Au début, le visage reste caché. Vous voyez seulement ce qui compte vraiment : âge, zone, intentions, intérêts et points d’affinité.
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 04</div>
+      <div class="step-title">Vous parlez et vous vous découvrez</div>
+      <div class="step-text">
+        La conversation démarre en mode blind. Avant de vous voir, vous avez le temps de sentir s’il y a de l’entente, de la curiosité et de la substance.
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 05</div>
+      <div class="step-title">Le déblocage du visage est réciproque</div>
+      <div class="step-text">
+        Quand cela a du sens, vous pouvez demander le reveal. La photo ne se débloque que si l’autre personne choisit de faire la même chose.
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <div class="step-kicker">Étape 06</div>
+      <div class="step-title">Après le reveal, vous décidez ensemble</div>
+      <div class="step-text">
+        Une fois les photos visibles, la conversation ne continue pas automatiquement : vous choisissez tous les deux si vous voulez continuer ou vous arrêter là.
+      </div>
+    </section>
+
+    <section class="card waitlist">
+      <div class="step-kicker">Accès anticipé · Paris</div>
+      <div class="title">Demandez votre accès.</div>
+      <div class="subtitle">Un accès anticipé pour mesurer une intention réelle.</div>
+
+      <div class="mini-tags">
+        <div class="pill">Paris d’abord</div>
+        <div class="pill">Accès limité</div>
+      </div>
+
+      <form id="waitlistForm" class="form">
+        <input class="field" type="text" name="firstName" placeholder="Prénom" required />
+        <input class="field" type="email" name="email" placeholder="Email" required />
+
+        <div class="custom-select" data-name="city" data-value="Paris">
+          <button type="button" class="select-button">
+            <span>Paris</span>
+            <span class="chevron"></span>
+          </button>
+          <div class="select-menu">
+            <button type="button" class="select-option active" data-value="Paris">
+              <span>Paris</span><span class="check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="custom-select" data-name="ageRange">
+          <button type="button" class="select-button">
+            <span class="select-placeholder">Votre tranche d’âge</span>
+            <span class="chevron"></span>
+          </button>
+          <div class="select-menu">
+            <button type="button" class="select-option" data-value="18–24"><span>18–24</span></button>
+            <button type="button" class="select-option" data-value="25–30"><span>25–30</span></button>
+            <button type="button" class="select-option" data-value="31–35"><span>31–35</span></button>
+            <button type="button" class="select-option" data-value="36–40"><span>36–40</span></button>
+            <button type="button" class="select-option" data-value="41–50"><span>41–50</span></button>
+            <button type="button" class="select-option" data-value="50+"><span>50+</span></button>
+          </div>
+        </div>
+
+        <div class="custom-select" data-name="identity">
+          <button type="button" class="select-button">
+            <span class="select-placeholder">Vous êtes</span>
+            <span class="chevron"></span>
+          </button>
+          <div class="select-menu">
+            <button type="button" class="select-option" data-value="Une femme"><span>Une femme</span></button>
+            <button type="button" class="select-option" data-value="Un homme"><span>Un homme</span></button>
+            <button type="button" class="select-option" data-value="Non-binaire"><span>Non-binaire</span></button>
+            <button type="button" class="select-option" data-value="Autre"><span>Autre</span></button>
+          </div>
+        </div>
+
+        <div class="custom-select" data-name="lookingFor">
+          <button type="button" class="select-button">
+            <span class="select-placeholder">Vous recherchez</span>
+            <span class="chevron"></span>
+          </button>
+          <div class="select-menu">
+            <button type="button" class="select-option" data-value="Une femme"><span>Une femme</span></button>
+            <button type="button" class="select-option" data-value="Un homme"><span>Un homme</span></button>
+            <button type="button" class="select-option" data-value="Plusieurs profils"><span>Plusieurs profils</span></button>
+            <button type="button" class="select-option" data-value="Ouvert à plusieurs possibilités"><span>Ouvert à plusieurs possibilités</span></button>
+          </div>
+        </div>
+
+        <div class="custom-select" data-name="intention">
+          <button type="button" class="select-button">
+            <span class="select-placeholder">Ce que vous cherchez</span>
+            <span class="chevron"></span>
+          </button>
+          <div class="select-menu">
+            <button type="button" class="select-option" data-value="Une relation sérieuse"><span>Une relation sérieuse</span></button>
+            <button type="button" class="select-option" data-value="Une connexion avec intention"><span>Une connexion avec intention</span></button>
+            <button type="button" class="select-option" data-value="Je veux tester un modèle différent"><span>Je veux tester un modèle différent</span></button>
+          </div>
+        </div>
+
+        <button id="submitBtn" class="submit" type="submit">Demander un accès anticipé</button>
+        <div class="helper">Pilot Paris uniquement. Accès privé.</div>
+        <div id="errorBox" class="error-box"></div>
+      </form>
+
+      <div id="successBox" class="success">
+        <div class="success-badge">✓</div>
+        <h3>Demande reçue.</h3>
+        <p>Vous êtes sur la liste privée CLOSER Paris. Nous vous contacterons lorsque le pilot sera prêt à ouvrir.</p>
+      </div>
+    </section>
+
+    <footer>
+      Pilot Paris · accès privé · CLOSER n’est pas une app de swipe. C’est un système relationnel fondé sur l’intention et le consentement.
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const supabaseUrl =https://xkkawuitbmjltdfaytnw.supabase.co;
+    const supabaseAnonKey =sb_publishable_ce1SXTGTcl5m04UANKxGwg_ED3ftH_e;
+    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+    const selects = document.querySelectorAll('.custom-select');
+
+    selects.forEach((select) => {
+      const button = select.querySelector('.select-button');
+      const menu = select.querySelector('.select-menu');
+      const label = button.querySelector('span:first-child');
+
+      button.addEventListener('click', () => {
+        const isOpen = menu.classList.contains('show');
+
+        document.querySelectorAll('.select-menu.show').forEach((m) => m.classList.remove('show'));
+        document.querySelectorAll('.select-button.open').forEach((b) => b.classList.remove('open'));
+
+        if (!isOpen) {
+          menu.classList.add('show');
+          button.classList.add('open');
+        }
+      });
+
+      select.querySelectorAll('.select-option').forEach((option) => {
+        option.addEventListener('click', () => {
+          select.querySelectorAll('.select-option').forEach((o) => {
+            o.classList.remove('active');
+            const check = o.querySelector('.check');
+            if (check) check.remove();
+          });
+
+          option.classList.add('active');
+
+          if (!option.querySelector('.check')) {
+            const check = document.createElement('span');
+            check.className = 'check';
+            check.textContent = '✓';
+            option.appendChild(check);
+          }
+
+          label.textContent = option.dataset.value;
+          label.classList.remove('select-placeholder');
+          select.dataset.value = option.dataset.value;
+
+          menu.classList.remove('show');
+          button.classList.remove('open');
+        });
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select')) {
+        document.querySelectorAll('.select-menu.show').forEach((m) => m.classList.remove('show'));
+        document.querySelectorAll('.select-button.open').forEach((b) => b.classList.remove('open'));
+      }
+    });
+
+    const form = document.getElementById('waitlistForm');
+    const successBox = document.getElementById('successBox');
+    const errorBox = document.getElementById('errorBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+      errorBox.textContent = '';
+
+      const firstName = form.querySelector('input[name="firstName"]').value.trim();
+      const email = form.querySelector('input[name="email"]').value.trim();
+
+      const ageRange = document.querySelector('[data-name="ageRange"]').dataset.value || '';
+      const identity = document.querySelector('[data-name="identity"]').dataset.value || '';
+      const lookingFor = document.querySelector('[data-name="lookingFor"]').dataset.value || '';
+      const intention = document.querySelector('[data-name="intention"]').dataset.value || '';
+      const city = 'Paris';
+
+      if (!firstName || !email || !ageRange || !identity || !lookingFor || !intention) {
+        errorBox.textContent = 'Veuillez compléter tous les champs.';
+        errorBox.classList.add('show');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi...';
+
+      const { error } = await supabase.from('paris_pilot_waitlist').insert([
+        {
+          first_name: firstName,
+          email: email,
+          city: city,
+          age_range: ageRange,
+          identity: identity,
+          looking_for: lookingFor,
+          intention: intention
+        }
+      ]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Demander un accès anticipé';
+
+      if (error) {
+        console.error(error);
+        errorBox.textContent = "Une erreur s’est produite. Veuillez réessayer.";
+        errorBox.classList.add('show');
+        return;
+      }
+
+      form.style.display = 'none';
+      successBox.classList.add('show');
+    });
+  </script>
+</body>
+</html>
